@@ -24,6 +24,26 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
         return f"Error: {e}"
 
 
-print(write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum"))
-# print(write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet"))
-print(write_file("calculator", "/tmp/temp.txt", "this should not be allowed"))
+# print(write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum"))
+# # print(write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet"))
+# print(write_file("calculator", "/tmp/temp.txt", "this should not be allowed"))
+
+
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Write or overwrite content to a file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "The path to the file to write to",
+                },
+                "content": {"type": "string", "description": "Message content"},
+            },
+            "required": ["file_path", "content"],
+        },
+    },
+}

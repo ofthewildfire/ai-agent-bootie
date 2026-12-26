@@ -34,6 +34,23 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
     return f'Success: "{directory}" is within the working directory'
 
 
+schema_get_files_info = {
+    "type": "function",
+    "function": {
+        "name": "get_files_info",
+        "description": "Lists files in a specified directory relative to the working directory, providing file size and directory status",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "directory": {
+                    "type": "string",
+                    "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+                },
+            },
+        },
+    },
+}
+
 # print(get_files_info("calculator", "."))
 # get_files_info("calculator", "pkg")
-print(get_files_info("calculator", "/bin"))
+# print(get_files_info("calculator", "/bin"))

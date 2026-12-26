@@ -42,3 +42,27 @@ def run_python_file(
                 return f"STDOUT: {sub_run_result.stdout}"
     except Exception as e:  # noqa: BLE001
         return f"Error: executing Python file: {e}"
+
+
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Run the python file and return its content",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "The path to the Python file to run",
+                },
+                "args": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional command line arguments to pass to script",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}
